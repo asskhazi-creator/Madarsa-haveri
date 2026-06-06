@@ -1,13 +1,1445 @@
 <!doctype html>
-<html lang="en">
+<html lang="ur" dir="rtl" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Darul Uloom Raza-E-Gous-E-Azam - Donation & Information Portal</title>
+    <title>دارالعلوم رضاِ غوثِ اعظم - Darul Uloom Raza-E-Gous-E-Azam</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts: Noto Nastaliq Urdu & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              islamic: {
+                cream: {
+                  50: '#fcfaf2',
+                  100: '#f5efe0',
+                  200: '#eddcc4',
+                },
+                green: {
+                  50: '#f0fdf4',
+                  800: '#114a38',
+                  900: '#0b392a',
+                  950: '#052219',
+                },
+                gold: {
+                  400: '#e5a93b',
+                  500: '#d4942c',
+                  600: '#b2751e',
+                }
+              }
+            },
+            fontFamily: {
+              urdu: ['"Noto Nastaliq Urdu"', 'serif'],
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      .font-urdu-title {
+        font-family: 'Noto Nastaliq Urdu', serif;
+        line-height: 2.8;
+      }
+      .font-urdu-body {
+        font-family: 'Noto Nastaliq Urdu', serif;
+        line-height: 2.3;
+      }
+      /* Custom fine scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fbf9f4;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d4942c;
+        border-radius: 3px;
+      }
+      /* Pattern Overlay */
+      .islamic-pattern {
+        background-color: #0b392a;
+        background-image: radial-gradient(rgba(212, 148, 44, 0.1) 1px, transparent 0);
+        background-size: 24px 24px;
+      }
+    </style>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="bg-islamic-cream-50 text-islamic-green-950 font-sans min-h-screen flex flex-col selection:bg-islamic-gold-400 selection:text-islamic-green-950">
+
+    <!-- Preloader Screen -->
+    <div id="preloader" class="fixed inset-0 bg-islamic-green-950 z-50 flex flex-col items-center justify-center transition-opacity duration-500">
+      <div class="relative w-24 h-24 flex items-center justify-center">
+        <div class="absolute inset-0 border-4 border-islamic-gold-500/20 rounded-full"></div>
+        <div class="absolute inset-0 border-4 border-t-islamic-gold-500 rounded-full animate-spin"></div>
+        <i data-lucide="book-open" class="text-islamic-gold-500 w-10 h-10 animate-pulse"></i>
+      </div>
+      <p class="mt-4 text-islamic-cream-100 font-urdu tracking-widest text-sm" id="preload-text">تعلیم و فلاح کا علمبردار...</p>
+    </div>
+
+    <!-- Header bar -->
+    <header class="sticky top-0 z-40 bg-islamic-green-950 border-b border-islamic-gold-500/20 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+        
+        <!-- Brand identity -->
+        <a href="#" class="flex items-center gap-3">
+          <div class="bg-gradient-to-br from-islamic-gold-400 to-islamic-gold-600 p-2.5 rounded-full text-islamic-green-950">
+            <i data-lucide="mosque" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="text-white font-bold leading-tight text-base sm:text-lg">
+              <span class="lang-ur font-urdu-title text-islamic-gold-400 block text-xs">دارالعلوم رضاِ غوثِ اعظم</span>
+              <span class="lang-en hidden font-semibold">Darul Uloom Raza-E-Gous-E-Azam</span>
+            </h1>
+            <p class="text-[10px] text-islamic-cream-100/70 -mt-0.5 tracking-wider">
+              <span class="lang-ur">معیاری دینی و اخلاقی نظامِ تعلیم</span>
+              <span class="lang-en hidden font-mono">Islamic Seminary & Charity Portal</span>
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Action Controls -->
+        <div class="hidden md:flex items-center gap-6">
+          <nav class="flex gap-6 text-sm text-islamic-cream-100">
+            <a href="#about" class="hover:text-islamic-gold-400 transition-colors">
+              <span class="lang-ur font-urdu text-sm">ہمارے بارے میں</span>
+              <span class="lang-en hidden font-medium">About Us</span>
+            </a>
+            <a href="#programs" class="hover:text-islamic-gold-400 transition-colors">
+              <span class="lang-ur font-urdu text-sm">نصابِ تعلیم</span>
+              <span class="lang-en hidden font-medium">Syllabus</span>
+            </a>
+            <a href="#donate" class="hover:text-islamic-gold-400 transition-colors font-bold text-islamic-gold-400">
+              <span class="lang-ur font-urdu text-sm">امداد کیجئے</span>
+              <span class="lang-en hidden font-semibold">Donate Now</span>
+            </a>
+            <a href="#gallery" class="hover:text-islamic-gold-400 transition-colors">
+              <span class="lang-ur font-urdu text-sm">تصاویر</span>
+              <span class="lang-en hidden font-medium">Gallery</span>
+            </a>
+            <a href="#contact" class="hover:text-islamic-gold-400 transition-colors">
+              <span class="lang-ur font-urdu text-sm">رابطہ</span>
+              <span class="lang-en hidden font-medium">Contact</span>
+            </a>
+          </nav>
+
+          <!-- Language Slider Toggle -->
+          <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-islamic-gold-500/30 text-islamic-gold-400 hover:bg-islamic-green-900 transition-all text-xs">
+            <i data-lucide="languages" class="w-4 h-4"></i>
+            <span class="lang-ur">English میں پڑھیں</span>
+            <span class="lang-en hidden font- Urdu font-urdu text-xs">اردو ورژن</span>
+          </button>
+        </div>
+
+        <!-- Mobile Controls Toggle -->
+        <div class="flex md:hidden items-center gap-2">
+          <button onclick="toggleLanguage()" class="p-1 px-2.5 rounded-full border border-islamic-gold-500/30 text-islamic-gold-400 text-xs">
+            <span class="lang-ur font-mono">EN</span>
+            <span class="lang-en hidden font-urdu text-xs">اردو</span>
+          </button>
+          
+          <button onclick="toggleMobileMenu()" class="text-white hover:text-islamic-gold-500 p-1 block">
+            <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-islamic-green-900 border-b border-islamic-gold-500/20 text-white transition-all duration-300">
+      <div class="px-5 py-4 flex flex-col gap-4 text-sm font-urdu">
+        <a href="#about" onclick="toggleMobileMenu()" class="block border-b border-white/5 pb-2">ہمارے بارے میں / About Us</a>
+        <a href="#programs" onclick="toggleMobileMenu()" class="block border-b border-white/5 pb-2">نصاب تعلیم / Academy Programs</a>
+        <a href="#donate" onclick="toggleMobileMenu()" class="block border-b border-white/5 pb-2 text-islamic-gold-400 font-bold">امداد کیجئے / Donate Support</a>
+        <a href="#gallery" onclick="toggleMobileMenu()" class="block border-b border-white/5 pb-2">تصاویر / Photo Gallery</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block">رابطہ کیجئے / Contact us</a>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+      
+      <!-- Welcome Hero Banner -->
+      <section class="relative islamic-pattern text-white py-16 lg:py-28 overflow-hidden z-10">
+        <!-- Subtly placed decorative pattern circles representing Islamic structure in margins -->
+        <div class="absolute top-10 left-10 w-64 h-64 border-4 border-islamic-gold-500/5 rounded-full flex items-center justify-center">
+          <div class="w-48 h-48 border border-islamic-gold-500/10 rounded-full animate-spin" style="animation-duration: 25s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-20">
+          
+          <!-- Banner written copy -->
+          <div class="lg:col-span-7 flex flex-col space-y-6 text-right md:text-right" id="hero-heading">
+            <div class="inline-flex self-start items-center gap-2 bg-islamic-gold-500/10 border border-islamic-gold-500/35 px-4 py-1.5 rounded-full text-islamic-gold-400">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-islamic-gold-400"></i>
+              <span class="lang-ur font-urdu text-[11px] font-bold">مفت دینی و عصری تعلیم کا عظیم ادارہ</span>
+              <span class="lang-en hidden font-sans text-xs uppercase tracking-widest font-semibold">100% Free Islamic & Modern Education</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+              <!-- Beautiful Urdu Calligraphy Title -->
+              <span class="lang-ur font-urdu-title leading-relaxed text-islamic-gold-400">دارالعلوم رضاِ غوثِ اعظم</span>
+              <span class="lang-ur block font-urdu-title text-base sm:text-2xl text-islamic-cream-50 -mt-2">اقرا باسم ربک الذی خلق - علم کا نور عام کریں</span>
+              <!-- English alternatives -->
+              <span class="lang-en hidden font-sans tracking-tight">Darul Uloom <span class="text-islamic-gold-400">Raza-E-Gous-E-Azam</span></span>
+              <span class="lang-en hidden block font-sans text-lg sm:text-2xl text-islamic-cream-100 font-light mt-1">Sponsoring Moral Upliftment for Underprivileged Students</span>
+            </h2>
+
+            <p class="text-islamic-cream-100 max-w-2xl text-sm sm:text-base leading-relaxed">
+              <span class="lang-ur font-urdu-body">الحمد للہ، ہمارے ہاں غریب و مستحق بچوں اور بچیوں کو رہائش، کھانا، کتابیں اور معیاری تعلیم بالکل مفت اور منظم طریقے سے مہیا کی جاتی ہے، تاکہ وہ زیورِ تعلیم سے آراستہ ہو سکیں۔</span>
+              <span class="lang-en hidden font-sans">We provide authentic religious knowledge, boarding, meals, school kits, and holistic moral grooming for deserving children absolutely free of charge. Support our cause to empower the next generation.</span>
+            </p>
+
+            <!-- Direct Quick Action buttons -->
+            <div class="flex flex-wrap gap-4 pt-2 justify-start">
+              <a href="#donate" class="bg-gradient-to-r from-islamic-gold-500 to-islamic-gold-600 hover:from-islamic-gold-400 hover:to-islamic-gold-500 text-islamic-green-950 font-bold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-islamic-gold-500/20 transform hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                <span class="lang-ur font-urdu text-sm font-bold">عطیہ کیجئے (صدقہ جاریہ)</span>
+                <span class="lang-en hidden font-sans text-sm">Donate Generously</span>
+              </a>
+              <a href="#about" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white px-6 py-3.5 rounded-xl transition-all text-sm font-medium flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-islamic-gold-400"></i>
+                <span class="lang-ur font-urdu text-xs">ادارے کا تعارف پڑھیں</span>
+                <span class="lang-en hidden font-sans text-xs">Read Our Profile</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Masterpiece Portrait representation displaying Boy & Girls in tidy Islamic Attire -->
+          <div class="lg:col-span-5 relative mt-6 lg:mt-0">
+            <div class="relative mx-auto max-w-[380px] sm:max-w-[420px] rounded-3xl overflow-hidden shadow-2xl border-4 border-islamic-gold-500/25">
+              <img src="https://images.unsplash.com/photo-1598133894002-3f13f9c6d36e?auto=format&fit=crop&w=1200&q=80" 
+                   alt="Islamic boys wearing neat traditional prayer dresses reading and laughing" 
+                   class="w-full h-[320px] sm:h-[350px] md:h-[450px] object-cover" />
+              <!-- Elegant floating indicator displaying our student base info -->
+              <div class="absolute bottom-4 left-4 right-4 bg-islamic-green-950/95 border border-islamic-gold-500/30 p-3 rounded-2xl flex items-center gap-3 shadow-xl backdrop-blur-sm">
+                <div class="bg-islamic-gold-500 text-islamic-green-950 p-2 rounded-xl">
+                  <i data-lucide="check-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-white text-xs font-bold leading-tight">
+                    <span class="lang-ur font-urdu text-[11px] block">روایتی شائستہ لباس اور مہذب تربیت</span>
+                    <span class="lang-en hidden font-sans block text-[11px]">Nurturing Decent Islamic Character</span>
+                  </h4>
+                  <p class="text-[10px] text-islamic-gold-400">
+                    <span class="lang-ur">خوبصورت اخلاق اور شائستگیِ طالبِ علم</span>
+                    <span class="lang-en hidden font-sans">Spiritual modesty & bright futures</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Profile & Vision Details Deck -->
+      <section id="about" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <h3 class="text-2xl sm:text-3xl font-bold text-islamic-green-900">
+              <span class="lang-ur font-urdu-title text-islamic-gold-500">ادارے کا تاریخی تعارف اور مشن</span>
+              <span class="lang-en hidden font-sans tracking-tight">Our Mission & Academy Mission</span>
+            </h3>
+            <p class="text-gray-600 mt-3 text-sm sm:text-base">
+              <span class="lang-ur font-urdu-body">دارالعلوم رضاِ غوثِ اعظم اپنے قیام کے روز اول ہی سے پسماندہ طبقات اور غریب طلبہ کو دینی و عصری تعلیم کے اعلیٰ مواقع مفت فراہم کرنے کے مشن پر کاربند ہے۔</span>
+              <span class="lang-en hidden font-sans">Dedicated to empowering community kids through direct free access to formal education, Quran memorization, and ethical grooming under our supervision.</span>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Visually pleasing stacked images illustrating modest girls/boys in dress with holy quran -->
+            <div class="lg:col-span-6 relative">
+              <div class="relative bg-islamic-cream-50 p-3 rounded-3xl border border-islamic-gold-500/10 shadow-lg">
+                <!-- Girls wearing beautiful modest Hijab in Islamic attire reading the quran together -->
+                <img src="https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=800&q=80" 
+                     alt="Islamic Hijab dress clad girls intently memorizing the holy Quran" 
+                     class="rounded-2xl w-full h-[320px] object-cover shadow-inner" />
+                <div class="absolute -bottom-4 right-4 bg-emerald-800 text-white border border-islamic-gold-500/40 py-2.5 px-5 rounded-2xl shadow-lg leading-tight flex items-center gap-2">
+                  <i data-lucide="shield-check" class="text-islamic-gold-400 w-5 h-5"></i>
+                  <div>
+                    <span class="lang-ur font-urdu text-xs font-bold block">طالبات کے لیے پردے کا محفوظ انتظام</span>
+                    <span class="lang-en hidden font-sans text-xs">Segregated, Protected Setup for Girls</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vision Points Grid -->
+            <div class="lg:col-span-6 space-y-6">
+              
+              <!-- Point 1 -->
+              <div class="bg-islamic-cream-50/50 p-5 rounded-2xl border border-islamic-gold-500/10 hover:border-islamic-gold-500/30 transition-all flex gap-4">
+                <div class="bg-islamic-green-900 text-islamic-gold-400 p-3.5 rounded-xl h-fit">
+                  <i data-lucide="check-circle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-islamic-green-900">
+                    <span class="lang-ur font-urdu text-[15px] block font-bold">مفت رہائش، یونیفارم اور بہترین کتب</span>
+                    <span class="lang-en hidden font-sans">Fully-Sponsored Boarding & School Kits</span>
+                  </h4>
+                  <p class="text-gray-600 mt-1.5 text-xs sm:text-sm">
+                    <span class="lang-ur font-urdu-body">ہر طالب علم کو مفت رہائش، صاف ستھرا اسلامی یونیفارم، جوتے، درسی کتابیں اور کاپیاں بغیر کسی فیس کے مہیا کی جاتی ہیں۔</span>
+                    <span class="lang-en hidden font-sans">Every single orphan or impoverished kid is provided with boarding, customized clothing, textbooks, uniforms and general school kits directly sponsored.</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Point 2 -->
+              <div class="bg-islamic-cream-50/50 p-5 rounded-2xl border border-islamic-gold-500/10 hover:border-islamic-gold-500/30 transition-all flex gap-4">
+                <div class="bg-islamic-green-900 text-islamic-gold-400 p-3.5 rounded-xl h-fit">
+                  <i data-lucide="utensils" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-islamic-green-900">
+                    <span class="lang-ur font-urdu text-[15px] block font-bold">غذائیت بخش روزمرہ کھانا پینا</span>
+                    <span class="lang-en hidden font-sans">Healthy Nutritional Meal Plans</span>
+                  </h4>
+                  <p class="text-gray-600 mt-1.5 text-xs sm:text-sm">
+                    <span class="lang-ur font-urdu-body">طبیعت و تندرستی کی مکمل نشوونما کے لیے صاف اور غذائیت سے بھرپور تین وقت کا کھانا مدراسہ کے باورچی خانے سے بالکل مفت دستیاب ہوتا ہے۔</span>
+                    <span class="lang-en hidden font-sans">We understand that starvation halts brain growth. Our fully operating local kitchen serves three highly hygienic and fresh meals to students daily.</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Point 3 -->
+              <div class="bg-islamic-cream-50/50 p-5 rounded-2xl border border-islamic-gold-500/10 hover:border-islamic-gold-500/30 transition-all flex gap-4">
+                <div class="bg-islamic-green-900 text-islamic-gold-400 p-3.5 rounded-xl h-fit">
+                  <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-bold text-islamic-green-900">
+                    <span class="lang-ur font-urdu text-[15px] block font-bold">تجربہ کار اور شفیق اساتذہ</span>
+                    <span class="lang-en hidden font-sans">Certified Scholars & Caring Mentorship</span>
+                  </h4>
+                  <p class="text-gray-600 mt-1.5 text-xs sm:text-sm">
+                    <span class="lang-ur font-urdu-body">جامعات سے سند یافتہ حفاظ اور مستند علماء نہایت شفقت اور لگن کے ساتھ بچوں کی انفرادی اصلاح اور قرآن کی تلاوت درست فرماتے ہیں۔</span>
+                    <span class="lang-en hidden font-sans">Our classes are run by certified and humble scholars focusing on deep individualized phonics (Tajweed) and soft-spoken counseling.</span>
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Educational Academics - Interactive Program syllabus -->
+      <section id="programs" class="py-16 bg-islamic-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <h3 class="text-2xl sm:text-3xl font-bold text-islamic-green-900">
+              <span class="lang-ur font-urdu-title text-islamic-gold-600">ہمارا منظم اور بابرکت نصابِ تعلیم</span>
+              <span class="lang-en hidden font-sans">Our Educational Syllabus Hierarchy</span>
+            </h3>
+            <p class="text-gray-600 mt-2 text-xs sm:text-sm">
+              <span class="lang-ur font-urdu-body">بچوں اور بچیوں کے ذہنی رجحان کو مدنظر رکھتے ہوئے ہم نے ناظرہ قرآن کریم سے لے کر اخلاقی تربیت تک کے درجات مرتب کیے ہیں۔</span>
+              <span class="lang-en hidden font-sans">Our tailored educational paths starting from basic Quranic alphabet identification down to advanced Arabic syntax and daily moral counseling.</span>
+            </p>
+          </div>
+
+          <!-- Programs Grid featuring Modest Clothes clad kids images -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Card 1: Nazra-e-Quran -->
+            <div class="bg-white rounded-2xl overflow-hidden border border-islamic-gold-500/10 shadow-md hover:shadow-xl transition-all group flex flex-col justify-between">
+              <div>
+                <div class="relative overflow-hidden h-48 bg-slate-100">
+                  <img src="https://images.unsplash.com/photo-1616149162985-71cd6c702008?auto=format&fit=crop&w=600&q=80" 
+                       alt="Young muslim boy with beautiful Islamic hat studying his scriptures carefully" 
+                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="absolute top-3 left-3 bg-islamic-green-950 text-islamic-gold-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Level 1</span>
+                </div>
+                <div class="p-6 text-right">
+                  <h4 class="text-lg font-bold text-islamic-green-900">
+                    <span class="lang-ur font-urdu text-base block font-bold">بنیادی ناظرہ قرآن کریم</span>
+                    <span class="lang-en hidden font-sans">Quran Nazra Instruction</span>
+                  </h4>
+                  <p class="text-gray-600 mt-2 text-xs sm:text-sm leading-relaxed">
+                    <span class="lang-ur font-urdu-body">چھوٹے بچوں کے لیے تجوید، مخارج کی درستی اور روانی کے ساتھ قرآن پاک پڑھنے کی بنیادی اور انفرادی کلاسک تدریس۔</span>
+                    <span class="lang-en hidden font-sans">Basic instruction for young children focusing on correct phonics (Tajweed), Quranic letters syntax, and fluid pronunciation structures.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 text-right">
+                <span class="text-xs text-islamic-gold-600 font-bold lang-ur font-urdu">عمر: 5 تا 10 سال</span>
+                <span class="text-xs text-islamic-gold-600 font-semibold lang-en hidden">Age: 5 to 10 Years</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Hifz-e-Quran -->
+            <div class="bg-white rounded-2xl overflow-hidden border border-islamic-gold-500/10 shadow-md hover:shadow-xl transition-all group flex flex-col justify-between">
+              <div>
+                <div class="relative overflow-hidden h-48 bg-slate-100">
+                  <img src="https://images.unsplash.com/photo-1590076215667-8afbf377f8bc?auto=format&fit=crop&w=600&q=80" 
+                       alt="Young boys with praying shirts learning holy Quran with teacher" 
+                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="absolute top-3 left-3 bg-islamic-green-950 text-islamic-gold-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Level 2</span>
+                </div>
+                <div class="p-6 text-right">
+                  <h4 class="text-lg font-bold text-islamic-green-900">
+                    <span class="lang-ur font-urdu text-base block font-bold">شعبۂ حفظ القرآن الکریم</span>
+                    <span class="lang-en hidden font-sans">Quran Recitation & Memorization</span>
+                  </h4>
+                  <p class="text-gray-600 mt-2 text-xs sm:text-sm leading-relaxed">
+                    <span class="lang-ur font-urdu-body">روزانہ سبق، پچھلا سبق اور منزل کے باقاعدہ و سخت امتحانات کے ساتھ مکمل قرآن مجید سینوں میں محفوظ کروانے کا شعبہ۔</span>
+                    <span class="lang-en hidden font-sans">Intensive course tracking complete committing of the holy volume to heart and memory, coupled with daily revision evaluations.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 text-right">
+                <span class="text-xs text-islamic-gold-600 font-bold lang-ur font-urdu">مدت: 3 سال تقریباً</span>
+                <span class="text-xs text-islamic-gold-600 font-semibold lang-en hidden">Duration: ~3 Years average</span>
+              </div>
+            </div>
+
+            <!-- Card 3: Moral & Spiritual Education -->
+            <div class="bg-white rounded-2xl overflow-hidden border border-islamic-gold-500/10 shadow-md hover:shadow-xl transition-all group flex flex-col justify-between">
+              <div>
+                <div class="relative overflow-hidden h-48 bg-slate-100">
+                  <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" 
+                       alt="Respectful students listining and studying on clean desk" 
+                       class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span class="absolute top-3 left-3 bg-islamic-green-950 text-islamic-gold-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Core</span>
+                </div>
+                <div class="p-6 text-right">
+                  <h4 class="text-lg font-bold text-islamic-green-900">
+                    <span class="lang-ur font-urdu text-base block font-bold">دینی فقہ اور اخلاقی تربیت</span>
+                    <span class="lang-en hidden font-sans">Fiqh & Moral Grooming</span>
+                  </h4>
+                  <p class="text-gray-600 mt-2 text-xs sm:text-sm leading-relaxed">
+                    <span class="lang-ur font-urdu-body">روزمرہ اسلامی آداب زندگی، طہارت، نماز کا مسنون طریقہ، والدین کا ادب اور سچ بولنے کی اخلاقی و عملی مشقیں۔</span>
+                    <span class="lang-en hidden font-sans">Active daily workshops guiding the correct application of empathy, prophetic high integrity, patience, and community cleanliness.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="p-6 pt-0 text-right">
+                <span class="text-xs text-islamic-gold-600 font-bold lang-ur font-urdu">لازمی پروگرام</span>
+                <span class="text-xs text-islamic-gold-600 font-semibold lang-en hidden">Compulsory Program</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Dynamic numbers counters (increment of scroll using IntersectionObserver) -->
+      <section class="bg-islamic-green-950 text-white py-12 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#e5a93b_1px,transparent_0)] bg-[size:16px_16px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center" id="counters-row">
+            
+            <!-- Stat 1 -->
+            <div class="flex flex-col space-y-1">
+              <span class="text-2xl sm:text-4xl font-extrabold text-islamic-gold-400 font-mono tracking-tight" data-count="350">0</span>
+              <span class="text-xs sm:text-sm font-medium text-islamic-cream-100">
+                <span class="lang-ur font-urdu text-xs">کل زیرِ تعلیم طلبہ</span>
+                <span class="lang-en hidden">Active Enrolled Kids</span>
+              </span>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="flex flex-col space-y-1">
+              <span class="text-2xl sm:text-4xl font-extrabold text-islamic-gold-400 font-mono tracking-tight" data-count="15">0</span>
+              <span class="text-xs sm:text-sm font-medium text-islamic-cream-100">
+                <span class="lang-ur font-urdu text-xs">اساتذہ و معلمین</span>
+                <span class="lang-en hidden">Experienced Scholars</span>
+              </span>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="flex flex-col space-y-1">
+              <span class="text-2xl sm:text-4xl font-extrabold text-islamic-gold-400 font-mono tracking-tight">100%</span>
+              <span class="text-xs sm:text-sm font-medium text-islamic-cream-100">
+                <span class="lang-ur font-urdu text-xs">مفت تدریس و قیام</span>
+                <span class="lang-en hidden">Absolutely Free Service</span>
+              </span>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="flex flex-col space-y-1">
+              <span class="text-2xl sm:text-4xl font-extrabold text-islamic-gold-400 font-mono tracking-tight" data-count="1200">0</span>
+              <span class="text-xs sm:text-sm font-medium text-islamic-cream-100">
+                <span class="lang-ur font-urdu text-xs font-bold">فارغ التحصیل حفاظ</span>
+                <span class="lang-en hidden">Graduated Scholars</span>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Donate Section and spiritual appeal -->
+      <section class="py-16 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="bg-gradient-to-br from-emerald-900 to-islamic-green-950 text-white rounded-3xl p-8 sm:p-12 relative overflow-hidden border-2 border-islamic-gold-500/25">
+            <div class="absolute right-0 top-0 w-96 h-96 bg-islamic-gold-500/5 rounded-full blur-3xl transform translate-x-20 -translate-y-20"></div>
+            
+            <div class="flex flex-col items-center justify-center max-w-4xl mx-auto text-center space-y-6 relative z-10">
+              <div class="bg-islamic-gold-500/10 border border-islamic-gold-500/30 p-2.5 rounded-full text-islamic-gold-400">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <blockquote class="italic text-base sm:text-xl text-islamic-cream-100 font-medium">
+                <span class="lang-ur font-urdu-title text-base sm:text-xl block">"مَثَلُ الَّذِينَ يُنْفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنْبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنْبُلَةٍ مِائَةُ حَبَّةٍ"</span>
+                <span class="lang-en hidden font-sans block text-sm sm:text-base text-gray-300">"The example of those who spend their wealth in the way of Allah is like a seed of grain which grows seven spikes; in each spike is a hundred grains." (Al-Baqarah: 261)</span>
+              </blockquote>
+              <div class="h-0.5 w-24 bg-islamic-gold-500/40"></div>
+              <h3 class="text-xl sm:text-2xl font-bold">
+                <span class="lang-ur font-urdu text-base block font-bold">آپ کا ایک عطیہ مستحقِ علم کے روشن مستقبل کی ضمانت ہے</span>
+                <span class="lang-en hidden font-sans text-lg">Your support is a permanent investment in a student's religious career</span>
+              </h3>
+              <p class="text-islamic-cream-100 text-xs sm:text-sm leading-relaxed max-w-2xl">
+                <span class="lang-ur font-urdu-body">آپ جو بھی رقم دیں گے اس سے خالصتاً غریب بچوں کی کفالت، کتابیں، اور باورچی خانے کے اخراجات پورے کیے جاتے ہیں۔ یہ آپ کے لیے صدقۂ جاریہ اور نجاتِ آخرت کا باعث بنے گا۔ اِن شاء اللہ۔</span>
+                <span class="lang-en hidden font-sans">Every single contribution empowers students with basic nutrition, comfortable clothing guides, and standard library setups. Start your monthly spiritual share now.</span>
+              </p>
+              <a href="#donate" class="bg-islamic-gold-500 hover:bg-islamic-gold-400 text-islamic-green-950 font-bold px-8 py-3.5 rounded-xl transition-all inline-flex items-center gap-2">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-950"></i>
+                <span class="lang-ur font-urdu text-sm font-bold">عطیہ دینے کے لیے آگے بڑھیں</span>
+                <span class="lang-en hidden font-sans">Go to Donation Form</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Interactive Donation Section -->
+      <section id="donate" class="py-16 bg-islamic-cream-50 scroll-mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 gap-10 items-stretch grid grid-cols-1 lg:grid-cols-12">
+          
+          <!-- Column 1: Financial Form Selector -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-islamic-gold-500/10 shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="border-b border-gray-100 pb-5 mb-6 text-right">
+                <h3 class="text-xl sm:text-2xl font-bold text-islamic-green-900 flex items-center gap-2 justify-start">
+                  <i data-lucide="heart" class="text-islamic-gold-500 w-6 h-6 animate-pulse"></i>
+                  <span class="lang-ur font-urdu-title text-base sm:text-xl block">بابرکت ڈیجیٹل عطیہ گاہ</span>
+                  <span class="lang-en hidden font-sans">Charity Contribution Dashboard</span>
+                </h3>
+                <p class="text-gray-500 mt-1 text-xs sm:text-sm">
+                  <span class="lang-ur">عطیہ کی رقم منتخب کریں اور اس کے حاصل ہونے والے نیک فلاحی کام کا دائرہ دیکھیں</span>
+                  <span class="lang-en hidden font-sans">Select amount and read the spiritual sponsoring impact.</span>
+                </p>
+              </div>
+
+              <!-- Fixed Pre-filled Sponsoring Tier buttons -->
+              <div class="grid grid-cols-4 gap-2.5 sm:gap-4 mb-6">
+                <button type="button" onclick="selectAmount(500)" class="tier-btn border border-islamic-gold-500/25 p-3 rounded-xl hover:bg-islamic-cream-50 transition-all font-mono font-bold text-sm text-center focus:outline-none flex flex-col items-center justify-center gap-0.5">
+                  <span class="text-islamic-gold-600 block">₹500</span>
+                  <span class="text-[9px] text-gray-400 block font-urdu">کتاب کٹ</span>
+                </button>
+                <button type="button" onclick="selectAmount(1000)" class="tier-btn border border-islamic-gold-500/25 p-3 rounded-xl hover:bg-islamic-cream-50 transition-all font-mono font-bold text-sm text-center focus:outline-none flex flex-col items-center justify-center gap-0.5">
+                  <span class="text-islamic-gold-600 block">₹1,000</span>
+                  <span class="text-[9px] text-gray-400 block font-urdu font-urdu">کپڑے+جوتے</span>
+                </button>
+                <button type="button" onclick="selectAmount(2500)" class="tier-btn border-2 border-islamic-gold-500 bg-islamic-cream-100 p-3 rounded-xl transition-all font-mono font-bold text-sm text-center focus:outline-none flex flex-col items-center justify-center gap-0.5">
+                  <span class="text-islamic-gold-600 block">₹2,500</span>
+                  <span class="text-[9px] text-gray-400 block font-urdu">اناج پندرہ دن</span>
+                </button>
+                <button type="button" onclick="selectAmount(5000)" class="tier-btn border border-islamic-gold-500/25 p-3 rounded-xl hover:bg-islamic-cream-50 transition-all font-mono font-bold text-sm text-center focus:outline-none flex flex-col items-center justify-center gap-0.5">
+                  <span class="text-islamic-gold-600 block">₹5,000</span>
+                  <span class="text-[9px] text-gray-400 block font-urdu">1 بچہ 1 ماہ</span>
+                </button>
+              </div>
+
+              <!-- Custom Amount Manual Typing Input Box -->
+              <div class="mb-6 text-right">
+                <label class="block text-xs sm:text-sm font-semibold text-gray-700 mb-2">
+                  <span class="lang-ur font-urdu text-xs">اپنی مرضی کے مطابق رقم ٹائپ کریں (INR)</span>
+                  <span class="lang-en hidden font-sans">Type your own custom amount (₹)</span>
+                </label>
+                <div class="relative rounded-2xl shadow-sm">
+                  <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 font-bold font-mono">₹</span>
+                  <input type="number" id="custom-amount-input" class="block w-full border border-gray-200 rounded-xl py-3 pr-9 pl-4 text-left font-bold font-mono text-lg text-emerald-900 focus:outline-none focus:ring-2 focus:ring-islamic-gold-500" value="2500" oninput="onCustomAmountChange(this.value)" />
+                </div>
+              </div>
+
+              <!-- Live Dynamic Statement showing how the cash will be utilized -->
+              <div class="bg-islamic-cream-50 rounded-2xl border border-islamic-gold-500/20 p-4 mb-6 relative">
+                <div class="flex items-center gap-2 mb-2 justify-start">
+                  <i data-lucide="award" class="text-islamic-gold-500 w-5 h-5"></i>
+                  <h4 class="text-xs sm:text-sm font-bold text-islamic-green-900 uppercase tracking-wider">
+                    <span class="lang-ur font-urdu text-[11px]">مستحقین میں رقم کا بہترین استعمال</span>
+                    <span class="lang-en hidden font-sans text-xs">Direct Relief Sponsoring Scheme</span>
+                  </h4>
+                </div>
+                <p class="text-gray-600 text-xs sm:text-sm leading-relaxed" id="sponsor-explanation">
+                  یہ رقم ₹2500 اس دارالعلوم میں پڑھنے والے ایک مستحق یتیم بچے کے پورے پندرہ دن کا راشن اور طعام بالکل مفت مہیا کرنے کے لیے استعمال کی جائے گی۔ یہ ایک عظیم راحت ہے۔
+                </p>
+              </div>
+
+              <!-- Selector Payment Method Tabs -->
+              <div class="grid grid-cols-2 gap-4 mb-3">
+                <button type="button" onclick="switchMainPayment('upi')" id="pay-upi-btn" class="border-2 border-islamic-gold-500 bg-islamic-cream-50 font-bold p-3.5 rounded-xl text-center focus:outline-none transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="qr-code" class="w-5 h-5 text-islamic-gold-600"></i>
+                  <span class="text-xs font-bold text-islamic-green-950">UPI / QR Code Scan</span>
+                </button>
+                <button type="button" onclick="switchMainPayment('bank')" id="pay-bank-btn" class="border border-gray-200 p-3.5 rounded-xl text-center text-gray-500 hover:text-islamic-green-950 hover:bg-gray-50 focus:outline-none transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="landmark" class="w-5 h-5"></i>
+                  <span class="text-xs font-semibold">Bank NetBanking Details</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-4 text-center">
+              <p class="text-[10px] text-gray-400 flex items-center justify-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                <span class="lang-ur">ہمارا دارالعلوم مکمل طور پر رجسٹرڈ اور تصدیق شدہ فلاحی ادارہ ہے۔</span>
+                <span class="lang-en hidden font-sans">Regulated under non-profit guidelines. Audited annually.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Column 2: Payment options (UPI static QR scanner simulation & Bank copies) -->
+          <div class="lg:col-span-5 bg-islamic-green-900 rounded-3xl border border-islamic-gold-500/20 text-white p-6 sm:p-8 flex flex-col justify-between relative shadow-xl overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(rgba(212,148,44,0.1)_1px,transparent_0)] bg-[size:12px_12px] opacity-20"></div>
+            
+            <!-- Tab A: Dedicated QR Scanner Simulation -->
+            <div id="upi-scan-panel" class="space-y-4 relative z-10 text-center">
+              <div>
+                <h4 class="text-islamic-gold-400 font-bold text-base">
+                  <span class="lang-ur font-urdu text-sm block">فوری آن لائن عطیہ بذریعہ QR کوڈ اسکین</span>
+                  <span class="lang-en hidden font-sans text-sm">Instant Scan & Give Support</span>
+                </h4>
+                <p class="text-[11px] text-islamic-cream-200 mt-1">
+                  <span class="lang-ur">کسی بھی یو پی آئی ایپ (GooglePay, PhonePe, Paytm) سے اسکین کریں</span>
+                  <span class="lang-en hidden font-sans">Compatible with GooglePay, PhonePe, Bhim, Paytm</span>
+                </p>
+              </div>
+
+              <!-- High fidelity QR mock with live input value inside the transaction info overlay -->
+              <div class="bg-white p-4 rounded-2xl max-w-[210px] mx-auto shadow-lg relative border border-islamic-gold-400/35 overflow-hidden">
+                <!-- Frame Decoration representing Islamic borders -->
+                <div class="absolute inset-1 border border-dashed border-islamic-gold-500/30 rounded-xl pointer-events-none"></div>
+                <!-- Mock QR Code visual representation constructed cleanly with standard styles -->
+                <div class="w-full aspect-square bg-[#fafafd] flex flex-col items-center justify-center relative p-1 rounded-lg">
+                  <!-- QR Code Mock Graphic -->
+                  <div class="grid grid-cols-3 gap-0.5 w-full h-full p-2 opacity-90">
+                    <div class="border-[6px] border-emerald-950 bg-white"></div>
+                    <div class="bg-emerald-950 rounded-xs"></div>
+                    <div class="border-[6px] border-emerald-950 bg-white"></div>
+                    <div class="bg-emerald-800 rounded-sm"></div>
+                    <div class="border-2 border-emerald-950 p-1 flex items-center justify-center"><div class="w-full h-full bg-emerald-950"></div></div>
+                    <div class="bg-emerald-950 rounded-sm"></div>
+                    <div class="border-[6px] border-emerald-950 bg-white"></div>
+                    <div class="bg-emerald-700"></div>
+                    <div class="border-2 border-amber-500 bg-emerald-950"></div>
+                  </div>
+                  <!-- Little central badge overlay representation showing authentic center of gravity -->
+                  <div class="absolute bg-white border border-islamic-gold-500 p-1 rounded-md shadow-md text-islamic-green-950 flex items-center justify-center">
+                    <i data-lucide="mosque" class="w-4 h-4 text-islamic-gold-600"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-islamic-green-950/80 border border-islamic-gold-500/20 px-3 py-2.5 rounded-xl flex items-center justify-between font-mono text-xs max-w-[260px] mx-auto">
+                <div class="text-left leading-tight">
+                  <p class="text-[10px] text-gray-400">Merchant UPI ID</p>
+                  <p class="font-bold text-islamic-gold-400 text-[11px]" id="upi-display-id">razagouseazam@upi</p>
+                </div>
+                <button type="button" onclick="copyUpiId()" class="text-islamic-cream-100 hover:text-islamic-gold-400 p-1 flex items-center gap-1">
+                  <i data-lucide="copy" class="w-4 h-4" id="upi-copy-icon"></i>
+                  <span class="text-[9px]" id="upi-copy-text">Copy</span>
+                </button>
+              </div>
+
+              <p class="text-[11px] text-red-300 font-medium">
+                <span class="lang-ur text-amber-300">محترم معطی! اسکین کرنے کے بعد اپنی ٹرانزیکشن رسید اپنے نام کے ساتھ نیچے دیے گئے واٹس ایپ نمبری لنک پر ضرور شیئر فرمائیں۔ جزاک اللہ خیرا۔</span>
+                <span class="lang-en hidden text-slate-300">Dear Donor! Please send a screenshot of the scan on our official WhatsApp for compliance ledger registry.</span>
+              </p>
+            </div>
+
+            <!-- Tab B: Traditional Bank Details Options -->
+            <div id="bank-details-panel" class="hidden space-y-4 relative z-10 text-right">
+              <div>
+                <h4 class="text-islamic-gold-400 font-bold text-base font-urdu">سرکاری بینک اکاؤنٹ کی تفصیلات</h4>
+                <p class="text-[11px] text-islamic-cream-200">بڑے فنڈز اور آن لائن ٹرانسفر کے لیے کھاتہ کی معلومات</p>
+              </div>
+
+              <!-- Bank Rows list -->
+              <div class="space-y-3 font-mono text-xs">
+                
+                <!-- Bank Row 1 -->
+                <div class="bg-islamic-green-950/70 border border-islamic-gold-500/25 p-3 rounded-xl flex flex-col justify-between items-stretch">
+                  <div class="flex justify-between items-center text-left">
+                    <span class="text-gray-400 text-[10px] uppercase font-sans">Bank Holder / کھاتہ دار</span>
+                    <span class="text-right text-islamic-cream-100 font-sans font-bold">DARUL ULOOM RAZA-E-GOUS-E-AZAM</span>
+                  </div>
+                </div>
+
+                <!-- Bank Row 2 -->
+                <div class="bg-islamic-green-950/70 border border-islamic-gold-500/25 p-3 rounded-xl flex flex-col justify-between items-stretch">
+                  <div class="flex justify-between items-center text-left">
+                    <span class="text-gray-400 text-[10px] uppercase font-sans">Bank Name / بینک</span>
+                    <span class="text-right text-islamic-cream-100 font-sans font-bold">STATE BANK OF INDIA</span>
+                  </div>
+                </div>
+
+                <!-- Bank Row 3 -->
+                <div class="bg-islamic-green-950/70 border border-islamic-gold-500/25 p-3 rounded-xl flex flex-col justify-between items-stretch">
+                  <div class="flex justify-between items-center text-left">
+                    <span class="text-gray-400 text-[10px] uppercase font-sans">Account No / نمبر</span>
+                    <span class="text-right text-islamic-gold-400 font-sans font-bold text-sm tracking-widest">39485720491</span>
+                  </div>
+                  <div class="mt-1 flex justify-end">
+                    <button type="button" onclick="copyText('39485720491')" class="text-islamic-gold-400/80 hover:text-white flex items-center gap-1 text-[10px]">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Account Number
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Bank Row 4 -->
+                <div class="bg-islamic-green-950/70 border border-islamic-gold-500/25 p-3 rounded-xl flex flex-col justify-between items-stretch">
+                  <div class="flex justify-between items-center text-left">
+                    <span class="text-gray-400 text-[10px] uppercase font-sans">IFSC Code / کوڈ</span>
+                    <span class="text-right text-islamic-cream-100 font-sans font-bold">SBIN0001049</span>
+                  </div>
+                  <div class="mt-1 flex justify-end">
+                    <button type="button" onclick="copyText('SBIN0001049')" class="text-islamic-gold-400/80 hover:text-white flex items-center gap-1 text-[10px]">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy IFSC
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+              <div class="text-[10px] bg-amber-500/10 border border-amber-500/25 p-2 rounded-xl text-center leading-normal text-amber-300">
+                براہِ کرم صدقہ، زکوٰۃ، فطرہ، اور عطیہ عام یا امداد بھیجتے وقت اس کی تخصیص اسکرین شاٹ کے ہمراہ ضرور واضح کیجیے۔ جزاک اللہ خیرا۔
+              </div>
+            </div>
+
+            <!-- Common Action Bottom Button directly pointing WhatsApp verification -->
+            <a href="https://wa.me/919999999999?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%85%DB%8C%DA%BA%20%D9%86%DB%92%20%D8%AF%D8%A7%D8%B1%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85%20%D8%B1%D8%B6%D8%A7%20%D8%BA%D9%88%D8%AB%25%20%D8%A7%D8%B9%D8%B8%D9%85%20%DA%A9%D9%88%20%D8%B9%D8%B7%DB%8C%DB%81%20%D8%AC%D8%A7%D8%B1%DB%8C%20%DA%A9%D8%B1%20%D8%AF%DB%8C%D8%A7%20%DB%81%DB%92%D8%8C%20%DB%81%DB%92%20%D8%B1%D8%B3%DB%8C%D8%AF%DB%94" 
+               target="_blank" 
+               class="mt-6 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-colors relative z-10">
+              <i class="w-5 h-5 flex items-center justify-center bg-white text-emerald-600 rounded-full"><i data-lucide="message-square" class="w-3.5 h-3.5"></i></i>
+              <span class="lang-ur font-urdu text-[11px] font-bold">بذریعہ واٹس ایپ ٹرانزیکشن رسید شیئر کریں</span>
+              <span class="lang-en hidden font-sans text-xs">Share Screenshot to WhatsApp Node</span>
+            </a>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Active Filtered Photo gallery demonstrating Islamic dress boys & girls studying deep -->
+      <section id="gallery" class="py-16 bg-white scroll-mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <h3 class="text-2xl sm:text-3xl font-bold text-islamic-green-900">
+              <span class="lang-ur font-urdu-title text-islamic-gold-600">ہمارا خوبصورت اور پرنور تدریسی ماحول</span>
+              <span class="lang-en hidden font-sans">Vibrant Gallery of Modest Young Scholars</span>
+            </h3>
+            <p class="text-gray-600 mt-2 text-xs sm:text-sm">
+              <span class="lang-ur font-urdu-body">طلبہ اور طالبات کے روایتی لباس اور نظم و ضبط کی جھلک پیش کرتی چند حقیقی تصویریں</span>
+              <span class="lang-en hidden font-sans">Visualizing quiet daily recitation loops, islamic outfits, and boarding hygiene standards in our seminary.</span>
+            </p>
+          </div>
+
+          <!-- Dynamic Active Class gallery Filters -->
+          <div class="flex justify-center flex-wrap gap-2 mb-8">
+            <button onclick="filterGallery('all')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-islamic-green-900 text-islamic-gold-400 font-urdu border border-islamic-gold-500/20" id="filter-all">
+              <span class="lang-ur">تمام تصاویر</span>
+              <span class="lang-en hidden font-sans">Show All</span>
+            </button>
+            <button onclick="filterGallery('boys')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs hover:bg-islamic-cream-100 text-gray-600 transition-all font-urdu border border-gray-200" id="filter-boys">
+              <span class="lang-ur">طلبہ کی تعلیم (Boys Group)</span>
+              <span class="lang-en hidden font-sans">Boys Scholars</span>
+            </button>
+            <button onclick="filterGallery('girls')" class="gallery-filter-btn px-5 py-2 rounded-full text-xs hover:bg-islamic-cream-100 text-gray-600 transition-all font-urdu border border-gray-200" id="filter-girls">
+              <span class="lang-ur">طالبات کے درجات (Girls Group)</span>
+              <span class="lang-en hidden font-sans">Girls Scholars</span>
+            </button>
+          </div>
+
+          <!-- Gallery Images Items grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+            
+            <!-- Item 1: Reciting Holy Quran (Boys) -->
+            <div class="gallery-item-card bg-slate-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm relative group cursor-pointer" data-category="boys" onclick="openLightbox('https://images.unsplash.com/photo-1598133894002-3f13f9c6d36e?auto=format&fit=crop&w=1200&q=80', 'طلبہ تلاوتِ قرآن کرتے ہوۓ', 'Young boys in decent white attire with caps, memorizing Quranic text')">
+              <img src="https://images.unsplash.com/photo-1598133894002-3f13f9c6d36e?auto=format&fit=crop&w=600&q=80" 
+                   alt="Muslim boy cap traditional clothing reading Quran" 
+                   class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-102" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 text-right transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                <span class="text-[10px] text-islamic-gold-400 font-bold uppercase tracking-wider">Education</span>
+                <h5 class="text-white text-xs font-bold font-urdu mt-0.5">طلبہ تلاوتِ قرآن مجید میں مصروف</h5>
+              </div>
+            </div>
+
+            <!-- Item 2: Girls Studying (Girls) -->
+            <div class="gallery-item-card bg-slate-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm relative group cursor-pointer" data-category="girls" onclick="openLightbox('https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=1200&q=80', 'طالبات درس و تحریر کرتے ہوۓ', 'Girls wearing clean, humble white hijabs, studying core moral books')">
+              <img src="https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=600&q=80" 
+                   alt="Muslim girl hijab young clothing studying script text books" 
+                   class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-102" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 text-right transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                <span class="text-[10px] text-islamic-gold-400 font-bold uppercase tracking-wider">Female Campus</span>
+                <h5 class="text-white text-xs font-bold font-urdu mt-0.5">طالبات درس و تحریر میں مصروفِ عمل</h5>
+              </div>
+            </div>
+
+            <!-- Item 3: Boy reciting holding Quran (Boys) -->
+            <div class="gallery-item-card bg-slate-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm relative group cursor-pointer" data-category="boys" onclick="openLightbox('https://images.unsplash.com/photo-1616149162985-71cd6c702008?auto=format&fit=crop&w=1200&q=80', 'حفاظِ کلاس کا ذہین طالبِ علم', 'Bright young boy in white prayer cap focusing and reciting on scripture desk')">
+              <img src="https://images.unsplash.com/photo-1616149162985-71cd6c702008?auto=format&fit=crop&w=600&q=80" 
+                   alt="Arabic student boy prayer hat reciting correctly in mosque hall" 
+                   class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-102" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 text-right transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                <span class="text-[10px] text-islamic-gold-400 font-bold uppercase tracking-wider">Hifz Class</span>
+                <h5 class="text-white text-xs font-bold font-urdu mt-0.5">حجازِ کلاس کا ذہین طالبِ علم</h5>
+              </div>
+            </div>
+
+            <!-- Item 4: Devotional pray environment (All) -->
+            <div class="gallery-item-card bg-slate-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm relative group cursor-pointer" data-category="boys" onclick="openLightbox('https://images.unsplash.com/photo-1590076215667-8afbf377f8bc?auto=format&fit=crop&w=1200&q=80', 'حلقۂ درسِ حدیثِ مبارکہ', 'Combined study session under care of teachers with traditional Islamic dress codes')">
+              <img src="https://images.unsplash.com/photo-1590076215667-8afbf377f8bc?auto=format&fit=crop&w=600&q=80" 
+                   alt="Muslim boy cap group reading of holy books details in beautiful layout" 
+                   class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-102" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 text-right transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                <span class="text-[10px] text-islamic-gold-400 font-bold uppercase tracking-wider">Madrassa circle</span>
+                <h5 class="text-white text-xs font-bold font-urdu mt-0.5">شعبہ حفظ و ناظرہ کے طلبہ کا مشترکہ تعلیمی حلقہ</h5>
+              </div>
+            </div>
+
+            <!-- Item 5: Tidy School child learning (Boys) -->
+            <div class="gallery-item-card bg-slate-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm relative group cursor-pointer" data-category="boys" onclick="openLightbox('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80', 'اردو ادبی اور خوشخطیِ کلاس', 'Quiet focus desks of young kids learning Urdu literature and alphabets')">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" 
+                   alt="Traditional Islamic boys wearing respectful uniform lessons" 
+                   class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-102" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 text-right transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                <span class="text-[10px] text-islamic-gold-400 font-bold uppercase tracking-wider">Literary Group</span>
+                <h5 class="text-white text-xs font-bold font-urdu mt-0.5">اردو زبان و ادب اور خوشخطیِ کلاس کے درجات</h5>
+              </div>
+            </div>
+
+            <!-- Item 6: Islamic modest profile (Girls) -->
+            <div class="gallery-item-card bg-slate-50 rounded-2xl overflow-hidden border border-gray-100 shadow-sm relative group cursor-pointer" data-category="girls" onclick="openLightbox('https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=1200&q=80', 'ادب و طہارتِ حیات', 'Humble profile and respect values displayed inside our quiet premises')">
+              <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=600&q=80" 
+                   alt="Islamic modest hijab uniform portrait child scholar smiling representation" 
+                   class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-102" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-4 text-right transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                <span class="text-[10px] text-islamic-gold-400 font-bold uppercase tracking-wider">Ethical values</span>
+                <h5 class="text-white text-xs font-bold font-urdu mt-0.5">روایتی شائستگیِ طالبِ علم اور طہارتِ حیات</h5>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Testimony ledger carousels -->
+      <section class="py-16 bg-islamic-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <h3 class="text-2xl sm:text-3xl font-bold text-islamic-green-900">
+              <span class="lang-ur font-urdu-title text-islamic-gold-600">علماء کرام اور معزز والدین کے تاثرات</span>
+              <span class="lang-en hidden font-sans">Reviews from Scholars & Tidy Parents</span>
+            </h3>
+          </div>
+
+          <!-- Pure CSS/JS Slider structure -->
+          <div class="relative max-w-3xl mx-auto">
+            
+            <!-- Slide Container -->
+            <div class="bg-white rounded-2xl border border-islamic-gold-500/10 p-8 sm:p-10 shadow-md text-right relative min-h-[220px]" id="testimonial-container">
+              
+              <!-- Quote icon background decoration -->
+              <div class="absolute top-4 left-6 text-islamic-gold-500/10 pointer-events-none">
+                <i data-lucide="quote" class="w-16 h-16 transform -scale-x-100"></i>
+              </div>
+
+              <!-- Slide items data storage representation -->
+              <div id="testimony-text-box" class="space-y-4">
+                <p class="text-gray-700 italic text-sm sm:text-base leading-relaxed font-urdu-body" id="testimony-text">
+                  "ماشاءاللہ، دارالعلوم رضاِ غوثِ اعظم میں زیرِ تعلیم بچوں کے اخلاق اور صفائی ستھرائی دیکھ کر دل باغ باغ ہو جاتا ہے۔ اساتذہ کی لگن اور بچوں کا روایتی شائستہ لباس ان کی ممتاز شناخت ہے۔"
+                </p>
+                <div class="flex items-center justify-end gap-3.5 pt-4">
+                  <div class="text-right">
+                    <h5 class="text-sm font-bold text-islamic-green-900" id="testimony-author">مفتی عبدالرشید قادری</h5>
+                    <p class="text-[11px] text-gray-500" id="testimony-sub">سرپرستِ اعلیٰ - مقامی شریعہ فورم</p>
+                  </div>
+                  <div class="bg-gradient-to-tr from-islamic-gold-400 to-islamic-gold-500 p-2 text-islamic-green-950 rounded-xl" id="testimony-avatar-container">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Slide Navigation Buttons -->
+            <div class="flex justify-center gap-3 mt-6">
+              <button onclick="prevTestimony()" class="bg-white hover:bg-islamic-cream-50 border border-gray-200 text-islamic-green-900 p-2 rounded-full shadow-md hover:text-islamic-gold-500 transition-all">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button onclick="nextTestimony()" class="bg-white hover:bg-islamic-cream-50 border border-gray-200 text-islamic-green-900 p-2 rounded-full shadow-md hover:text-islamic-gold-500 transition-all">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Unified Contacts, Query form and maps section -->
+      <section id="contact" class="py-16 bg-white scroll-mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          <!-- Query Form column -->
+          <div class="lg:col-span-7 bg-islamic-cream-50 p-6 sm:p-8 rounded-3xl border border-islamic-gold-500/15 shadow-sm">
+            <div class="mb-6 text-right">
+              <h4 class="text-xl font-bold text-islamic-green-900 font-urdu">تعلیمی معلومات یا شکایت کے لیے رابطہ کیجیے</h4>
+              <p class="text-xs text-gray-500 mt-1">اپنے تاثرات، تجاویز یا کسی مستحق بچے کے داخلے کے متعلق استفسار فرمائیں۔</p>
+            </div>
+
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4 text-right">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1">آپ کا مبارک نام / Your Name *</label>
+                  <input type="text" id="form-name" required class="block w-full border border-gray-200 rounded-xl py-2.5 px-4 text-right focus:outline-none focus:ring-1 focus:ring-islamic-gold-500 bg-white" placeholder="مثلاً: محمد عبید الرزاق" />
+                </div>
+                
+                <div>
+                  <label class="block text-xs font-semibold text-gray-700 mb-1">موبائل نمبر یا وہٹس ایپ / Mobile No *</label>
+                  <input type="tel" id="form-phone" required class="block w-full border border-gray-200 rounded-xl py-2.5 px-4 text-left font-mono focus:outline-none focus:ring-1 focus:ring-islamic-gold-500 bg-white" placeholder="+91 98765 43210" />
+                </div>
+
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">موضوع / Subject</label>
+                <input type="text" id="form-subject" class="block w-full border border-gray-200 rounded-xl py-2.5 px-4 text-right focus:outline-none focus:ring-1 focus:ring-islamic-gold-500 bg-white" placeholder="مثلاً: مستحق بچے کا داخلہ / فلاحی عطیہ وصولی" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">تفصیلی پیغام / Message *</label>
+                <textarea id="form-message" required rows="4" class="block w-full border border-gray-200 rounded-xl py-2.5 px-4 text-right focus:outline-none focus:ring-1 focus:ring-islamic-gold-500 bg-white" placeholder="اپنا تفصیلی پیغام یہاں تحریر فرمائیں..."></textarea>
+              </div>
+
+              <!-- Submit button -->
+              <button type="submit" class="w-full bg-gradient-to-r from-islamic-gold-500 to-islamic-gold-600 hover:from-islamic-gold-400 hover:to-islamic-gold-500 text-emerald-950 font-bold py-3 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span class="font-urdu text-sm">پیغام روانہ کریں (ارسال)</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Address metadata column -->
+          <div class="lg:col-span-5 space-y-6 text-right flex flex-col justify-between">
+            <div class="space-y-6">
+              <div>
+                <h4 class="text-xl font-bold text-islamic-green-9050 font-urdu-title text-islamic-gold-600 -mb-2">دارالعلوم کا صدر دفتر</h4>
+                <p class="text-xs text-gray-500">اپنے قیمتی سامان یا راشن پہنچانے کے لیے ہمارے پتے پر تشریف لائیں</p>
+              </div>
+
+              <div class="space-y-4">
+                
+                <!-- Detail Row 1 -->
+                <div class="flex items-start gap-4">
+                  <div class="bg-islamic-cream-100 text-islamic-gold-600 p-2.5 rounded-xl">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-islamic-green-950">
+                      <span class="lang-ur font-urdu text-xs">مقامِ قیام و پتہ</span>
+                      <span class="lang-en hidden">Seminary Location Address</span>
+                    </h5>
+                    <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+                      <span class="lang-ur font-urdu-body">سنّی محلہ، کڈپہ، آندھرا پردیش، الہند۔ ۵۱۶۰۰۱۔</span>
+                      <span class="lang-en hidden font-sans">Sunni Street, Cuddapah, Andhra Pradesh, India - 516001.</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Detail Row 2 -->
+                <div class="flex items-start gap-4">
+                  <div class="bg-islamic-cream-100 text-islamic-gold-600 p-2.5 rounded-xl">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-islamic-green-950">
+                      <span class="lang-ur font-urdu text-xs">فون و موبائل رابطہ</span>
+                      <span class="lang-en hidden">Official Phone Connections</span>
+                    </h5>
+                    <p class="text-xs text-gray-600 mt-1 leading-none font-mono text-left">
+                      +91 99999 88888, +91 99999 77777
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Detail Row 3 -->
+                <div class="flex items-start gap-4">
+                  <div class="bg-islamic-cream-100 text-islamic-gold-600 p-2.5 rounded-xl">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-islamic-green-950">
+                      <span class="lang-ur font-urdu text-xs font-bold">ای میل فارمیٹ</span>
+                      <span class="lang-en hidden">Official Secretariat Email</span>
+                    </h5>
+                    <p class="text-xs text-gray-600 mt-1 leading-none font-mono text-left">
+                      info@darululoomrazagouseazam.org
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Authentic Google Map iframe overlay -->
+            <div class="rounded-2xl overflow-hidden border border-islamic-gold-500/20 shadow-md h-44 bg-slate-100">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15440.054363294324!2d78.81432851167909!3d14.483988581782294!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb37207ae4767ad%3A0xeebd06ea2bfdc939!2sKadapa%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1717643210452!5m2!1sen!2sin" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Success Feedback Overlay Dialog Dialog -->
+    <div id="success-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-xs transition-opacity duration-300">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-islamic-gold-500 max-w-md w-full text-center relative space-y-4">
+        <div class="mx-auto w-16 h-16 bg-islamic-green-50 rounded-full flex items-center justify-center text-emerald-600 border border-emerald-100">
+          <i data-lucide="check" class="w-8 h-8"></i>
+        </div>
+        <h4 class="text-xl font-bold text-islamic-green-900 font-urdu-title -mb-1">جزاک اللہ خیرا کثیرا</h4>
+        <p class="text-gray-650 text-xs sm:text-sm leading-relaxed" id="success-modal-desc">
+          محترم معطی! آپ کا فلاحی پیغام اور معلومات ہمیں باکامیاب طریقہ سے حاصل ہو گئی ہیں۔ ہمارا نمائندہ جلد ریسرچ فرمائے گا اور رابطہ کرے گا۔ اللہ آپ کے جان و مال میں برکت عطا فرمائے۔
+        </p>
+        <button onclick="closeSuccessModal()" class="w-full bg-islamic-green-900 text-white font-bold py-3 rounded-xl hover:bg-islamic-green-950 transition-colors font-urdu text-xs sm:text-sm">
+          بند کریں / Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Zoomed Lightbox Modal Overlay for Image Gallery -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center p-4 transition-all duration-300">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white/80 hover:text-white bg-white/10 p-2.5 rounded-full z-50">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <div class="max-w-4xl w-full flex flex-col items-center justify-center space-y-4">
+        <!-- Interactive lightbox picture Frame -->
+        <div class="relative w-full max-h-[75vh] flex items-center justify-center">
+          <img id="lightbox-img" src="" alt="" class="max-w-[100vw] max-h-[70vh] rounded-xl object-contain border border-white/10 shadow-2xl" />
+        </div>
+        <!-- Caption detailing text -->
+        <div class="text-center text-white max-w-xl space-y-1 px-4">
+          <h5 id="lightbox-title-text" class="text-base sm:text-lg font-bold text-islamic-gold-400 font-urdu"></h5>
+          <p id="lightbox-desc-text" class="text-[11px] sm:text-xs text-gray-300"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Standard legal statement footer with credits -->
+    <footer class="bg-islamic-green-950 border-t border-islamic-gold-500/25 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 text-right">
+        
+        <!-- Logo and address -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-2 justify-start md:justify-start">
+            <div class="bg-islamic-gold-500 text-emerald-950 p-2 rounded-full">
+              <i data-lucide="mosque" class="w-5 h-5"></i>
+            </div>
+            <h5 class="text-base font-bold text-islamic-gold-400 font-urdu">دارالعلوم رضاِ غوثِ اعظم</h5>
+          </div>
+          <p class="text-xs text-islamic-cream-100/80 leading-relaxed">
+            <span class="lang-ur font-urdu-body">یہ ادارہ ایک رجسٹرڈ، غیر تجارتی اور منصفانہ بنیادوں پر مستحق طلبہ کو آراستہ کرنے والا ادارہ ہے۔ ہم صدقات، عطیہ اور تبرکات کو دیانت داری کے ساتھ صرف کرتے ہیں۔</span>
+            <span class="lang-en hidden font-sans">A state-regulated non-profit seminary protecting and educating destitute children with clean modern methodologies under shariah compliance.</span>
+          </p>
+        </div>
+
+        <!-- Sitemap links tree -->
+        <div class="md:col-span-3 space-y-3 font-urdu">
+          <h6 class="text-islamic-gold-400 font-bold text-xs uppercase tracking-wider">سائٹ لنکس / Navigation</h6>
+          <ul class="text-xs space-y-2 text-islamic-cream-200">
+            <li><a href="#about" class="hover:text-islamic-gold-400 transition-colors">ادارے کا تعارف / Profile</a></li>
+            <li><a href="#programs" class="hover:text-islamic-gold-400 transition-colors">نصاب تعلیم / Courses</a></li>
+            <li><a href="#donate" class="hover:text-islamic-gold-400 transition-colors font-semibold">عطیہ کیجیے / Sponsorship</a></li>
+            <li><a href="#gallery" class="hover:text-islamic-gold-400 transition-colors">تصاویر گیلری / Album</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Network profiles -->
+        <div class="md:col-span-4 space-y-3">
+          <h6 class="text-islamic-gold-400 font-bold text-xs uppercase tracking-wider">سوشل میڈیا روابط</h6>
+          <p class="text-xs text-islamic-cream-200">ہمارے فیس بک اور واٹس ایپ چنیل پر کارکردگی کی اپڈیٹس دیکھیں</p>
+          <div class="flex gap-3 justify-start sm:justify-start pt-1">
+            <a href="https://facebook.com" target="_blank" class="bg-white/5 hover:bg-islamic-gold-400 hover:text-emerald-950 p-2.5 rounded-xl border border-white/10 transition-all">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="https://youtube.com" target="_blank" class="bg-white/5 hover:bg-islamic-gold-400 hover:text-emerald-950 p-2.5 rounded-xl border border-white/10 transition-all">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="bg-white/5 hover:bg-islamic-gold-400 hover:text-emerald-950 p-2.5 rounded-xl border border-white/10 transition-all">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/919999999999" target="_blank" class="bg-white/5 hover:bg-islamic-gold-400 hover:text-emerald-950 p-2.5 rounded-xl border border-white/10 transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-white/10 text-center text-[10px] text-islamic-cream-100/60 leading-normal">
+        <p>© 2026 DARUL ULOOM RAZA-E-GOUS-E-AZAM. All rights reserved.</p>
+        <p class="mt-1 font-urdu text-[9px] text-islamic-gold-400/70">تمام حقوق دارالعلوم رضاِ غوثِ اعظم کے پاس محفوظ ہیں۔ صدقہ جاریہ پورٹل۔</p>
+      </div>
+    </footer>
+
+    <!-- Core Runtime Scripts: Language management, sliders, payment selectors -->
+    <script>
+      // Testimonis slider static storage
+      const TESTIMONIALS = [
+        {
+          textUr: "ماشاءاللہ، دارالعلوم رضاِ غوثِ اعظم میں زیرِ تعلیم بچوں کے اخلاق اور صفائی ستھرائی دیکھ کر دل باغ باغ ہو جاتا ہے۔ اساتذہ کی لگن اور بچوں کا روایتی شائستہ لباس ان کی ممتاز شناخت ہے۔",
+          textEn: "MashaAllah, witnessing the elegant discipline, high moral fiber, and clean Islamic dresses of these children warms the heart. The scholars focus intensely on pristine pronunciation.",
+          author: "مفتی عبدالرشید قادری",
+          sub: "سرپرستِ اعلیٰ - مقامی شریعہ فورم"
+        },
+        {
+          textUr: "مستحق بچوں کی کفالت کا اس سے بہترین اور شفاف نظام میں نے نہیں دیکھا۔ زکوٰۃ اور عطیات کی ایک ایک پائی کا پورا ریکارڈ والدین کے سامنے پیش کیا جاتا ہے۔ اللہ مزید ترقی دے۔",
+          textEn: "I have not seen a more transparent, organized charity channel for deserving child support. Every single rupee's utilization breakdown is well-logged and shared. Highly recommended.",
+          author: "جناب حاجی سرفراز چشتی",
+          sub: "مقامی کاروباری سماجی رکن"
+        },
+        {
+          textUr: "میرا بھانجا یہاں زیرِ تعلیم ہے اور اس کے بولنے کا انداز، بیٹھنے کے آداب، اور ناظرہ قرآن مخارج کے ساتھ پڑھنا حیرت انگیز ہو چکا ہے۔ بلا شبہ یہ ایک مثالی فلاحی مدرسہ ہے۔",
+          textEn: "My nephew is a student here, and his behavioral patterns, reading accuracy, and vocabulary catalog has grown immensely. Indeed a true exemplary educational hub.",
+          author: "جناب محمد یوسف خان",
+          sub: "ایک شکر گزار سرپرست، طالب علم کے والد"
+        }
+      ];
+
+      let currentTestimonyIndex = 0;
+      let currentLanguage = 'ur'; // Defaults to "ur" (Urdu) to convert into Urdu completely
+
+      // On window load
+      window.addEventListener('DOMContentLoaded', () => {
+        // Fade out preloader
+        setTimeout(() => {
+          const preloader = document.getElementById('preloader');
+          if (preloader) {
+            preloader.classList.add('opacity-0');
+            setTimeout(() => {
+              preloader.style.display = 'none';
+            }, 500);
+          }
+        }, 800);
+
+        // Turn on Lucide icons
+        lucide.createIcons();
+
+        // Boot count up animations
+        initCounters();
+
+        // Trigger safe default language selection representing complete compliance
+        applyTranslation(currentLanguage);
+      });
+
+      // Simple Language Swap Switcher Mechanics
+      function toggleLanguage() {
+        currentLanguage = (currentLanguage === 'ur') ? 'en' : 'ur';
+        applyTranslation(currentLanguage);
+      }
+
+      function applyTranslation(lang) {
+        const htmlElement = document.documentElement;
+        
+        if (lang === 'ur') {
+          htmlElement.setAttribute('lang', 'ur');
+          htmlElement.setAttribute('dir', 'rtl');
+          
+          // Show Urdu texts
+          document.querySelectorAll('.lang-ur').forEach(el => el.classList.remove('hidden'));
+          document.querySelectorAll('.lang-en').forEach(el => el.classList.add('hidden'));
+        } else {
+          htmlElement.setAttribute('lang', 'en');
+          htmlElement.setAttribute('dir', 'ltr');
+          
+          // Show English texts
+          document.querySelectorAll('.lang-ur').forEach(el => el.classList.add('hidden'));
+          document.querySelectorAll('.lang-en').forEach(el => el.classList.remove('hidden'));
+        }
+
+        // Render localized statements in slider
+        renderTestimony();
+
+        // Trigger dynamic change in donation utilization texts based on active language
+        const currentInputValue = document.getElementById('custom-amount-input').value;
+        onCustomAmountChange(currentInputValue);
+      }
+
+      // Mobile Menu state toggle representation
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        if (menu.classList.contains('hidden')) {
+          menu.classList.remove('hidden');
+        } else {
+          menu.classList.add('hidden');
+        }
+      }
+
+      // Gallery categorical filtering script
+      function filterGallery(category) {
+        const cards = document.querySelectorAll('.gallery-item-card');
+        cards.forEach(card => {
+          if (category === 'all') {
+            card.style.display = 'block';
+          } else {
+            const cardCat = card.getAttribute('data-category');
+            if (cardCat === category) {
+              card.style.display = 'block';
+            } else {
+              card.style.display = 'none';
+            }
+          }
+        });
+
+        // Toggle active design styles on filters
+        document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+          btn.className = "gallery-filter-btn px-5 py-2 rounded-full text-xs hover:bg-islamic-cream-100 text-gray-600 transition-all font-urdu border border-gray-200";
+        });
+        const activeBtn = document.getElementById('filter-' + category);
+        if (activeBtn) {
+          activeBtn.className = "gallery-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-islamic-green-900 text-islamic-gold-400 font-urdu border border-islamic-gold-500/20";
+        }
+      }
+
+      // Sponsoring Live explanation changes
+      const EXPLANATIONS = {
+        ur: {
+          500: "یہ رقم ₹500 ایک طالب علم کے لیے مکمل خوبصورت قاعدہ، درسی کتب اور لکھنے کے ضروری لوازمات کی فراہمی میں مدد دے گی۔ یہ علم کا بہترین تحفہ ہے۔",
+          1000: "یہ مخلصانہ رقم ₹1,000 ایک طالب علم کے لیے ایک جوڑی شائستہ روایتی مدرسہ لباس، جوتے اور پہننے والی دیگر اشیاء مہیا کرتی ہے۔",
+          2500: "یہ رقم ₹2,500 اس دارالعلوم میں پڑھنے والے ایک مستحق یتیم بچے کے پورے پندرہ دن کا راشن اور طعام بالکل مفت مہیا کرنے کے لیے استعمال کی جائے گی۔ یہ ایک عظیم راحت ہے۔",
+          5000: "یہ معقول رقم ₹5,000 ایک مستحق یا یتیم بچے کے پورے مہینے کے طعام، رہائش، علاج، پانی، اور تعلیم کے تمام اخراجات کو کفالت میں لیتی ہے۔",
+          custom: (val) => `آپ کی پسندیدہ رقم ₹${Number(val).toLocaleString()} اس دارالعلوم کے مستحق یتیم بچوں کی پرورش، مدرسہ ہاسٹل کے یوٹیلیٹی بلز، اور ان کی معیاری کتب کی نذر کی جائے گی۔ یہ ایک لازوال نیکی ہے۔`
+        },
+        en: {
+          500: "This amount ₹500 will help purchase standard Quranic alphabet reading primers, copies, pens and dynamic basic study materials for 1 orphan.",
+          1000: "This helpful sum of ₹1,000 sponsors customized traditional Islamic uniform styling, comfortable slippers, and cap sets for 1 kid.",
+          2500: "This amount ₹2,500 will sponsor high-quality meals and food rations for a child for half a month, protecting them from malnutrition.",
+          5000: "This complete sponsorship of ₹5,000 completely funds 1 student's total boarding, 3 daily meals, textbooks, pocket money, and medical care for 1 full month.",
+          custom: (val) => `Your kind custom pledge of ₹${Number(val).toLocaleString()} directly powers overall structural kitchen reserves, classroom maintenance, and clean mineral water facilities.`
+        }
+      };
+
+      function selectAmount(val) {
+        document.getElementById('custom-amount-input').value = val;
+        onCustomAmountChange(val);
+      }
+
+      function onCustomAmountChange(val) {
+        const textElement = document.getElementById('sponsor-explanation');
+        let text = "";
+
+        if (EXPLANATIONS[currentLanguage][val]) {
+          text = EXPLANATIONS[currentLanguage][val];
+        } else {
+          text = EXPLANATIONS[currentLanguage].custom(val || 0);
+        }
+
+        textElement.innerText = text;
+        
+        // Dynamic merchant upi parameters simulation (e.g. change merchant link or overlay info)
+        const displayId = document.getElementById('upi-display-id');
+        displayId.innerText = `razagouseazam` + (val > 0 ? `.` + val : '') + `@upi`;
+
+        // Update selected visual states on quick buttons
+        document.querySelectorAll('.tier-btn').forEach(btn => {
+          btn.className = "tier-btn border border-islamic-gold-500/25 p-3 rounded-xl hover:bg-islamic-cream-50 transition-all font-mono font-bold text-sm text-center focus:outline-none flex flex-col items-center justify-center gap-0.5";
+        });
+        
+        // If matches a quick button, add highlights
+        const quickValues = [500, 1000, 2500, 5000];
+        const matchIdx = quickValues.indexOf(Number(val));
+        if (matchIdx !== -1) {
+          const btnGroup = document.querySelectorAll('.tier-btn');
+          if (btnGroup[matchIdx]) {
+            btnGroup[matchIdx].className = "tier-btn border-2 border-islamic-gold-500 bg-islamic-cream-100 p-3 rounded-xl transition-all font-mono font-bold text-sm text-center focus:outline-none flex flex-col items-center justify-center gap-0.5";
+          }
+        }
+      }
+
+      // Switch Payment method Panel tabs
+      function switchMainPayment(method) {
+        const upiEl = document.getElementById('upi-scan-panel');
+        const bankEl = document.getElementById('bank-details-panel');
+        const upiBtn = document.getElementById('pay-upi-btn');
+        const bankBtn = document.getElementById('pay-bank-btn');
+
+        if (method === 'upi') {
+          upiEl.classList.remove('hidden');
+          bankEl.classList.add('hidden');
+          upiBtn.className = "border-2 border-islamic-gold-500 bg-islamic-cream-50 font-bold p-3.5 rounded-xl text-center focus:outline-none transition-all flex items-center justify-center gap-2";
+          bankBtn.className = "border border-gray-200 p-3.5 rounded-xl text-center text-gray-500 hover:text-islamic-green-950 hover:bg-gray-50 focus:outline-none transition-all flex items-center justify-center gap-2";
+        } else {
+          upiEl.classList.add('hidden');
+          bankEl.classList.remove('hidden');
+          bankBtn.className = "border-2 border-islamic-gold-500 bg-islamic-cream-50 font-bold p-3.5 rounded-xl text-center focus:outline-none transition-all flex items-center justify-center gap-2";
+          upiBtn.className = "border border-gray-200 p-3.5 rounded-xl text-center text-gray-500 hover:text-islamic-green-950 hover:bg-gray-50 focus:outline-none transition-all flex items-center justify-center gap-2";
+        }
+      }
+
+      // Copy Text triggers
+      function copyText(val) {
+        navigator.clipboard.writeText(val).then(() => {
+          alert("✓ Copied: " + val);
+        }).catch(() => {
+          // Fallback if browser blocked iframe navigator clipboard
+          const temp = document.createElement('input');
+          temp.value = val;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          alert("✓ Copied: " + val);
+        });
+      }
+
+      function copyUpiId() {
+        const upiId = document.getElementById('upi-display-id').innerText;
+        navigator.clipboard.writeText(upiId).then(() => {
+          const btnText = document.getElementById('upi-copy-text');
+          const btnIcon = document.getElementById('upi-copy-icon');
+          
+          btnText.innerText = "Copied!";
+          btnText.classList.add('text-islamic-gold-400');
+          setTimeout(() => {
+            btnText.innerText = "Copy";
+            btnText.classList.remove('text-islamic-gold-400');
+          }, 2000);
+        });
+      }
+
+      // Testimonials carousel triggers
+      function renderTestimony() {
+        const bodyContent = TESTIMONIALS[currentTestimonyIndex];
+        const textbox = document.getElementById('testimony-text');
+        const authorbox = document.getElementById('testimony-author');
+        const subbox = document.getElementById('testimony-sub');
+
+        if (currentLanguage === 'ur') {
+          textbox.innerText = bodyContent.textUr;
+          authorbox.innerText = bodyContent.author;
+          subbox.innerText = bodyContent.sub;
+        } else {
+          textbox.innerText = bodyContent.textEn;
+          authorbox.innerText = currentLanguage === 'ur' ? bodyContent.author : "Local Dignitary";
+          subbox.innerText = currentLanguage === 'ur' ? bodyContent.sub : "Verified Supporter / Muslim Parent";
+        }
+      }
+
+      function nextTestimony() {
+        currentTestimonyIndex = (currentTestimonyIndex + 1) % TESTIMONIALS.length;
+        renderTestimony();
+      }
+
+      function prevTestimony() {
+        currentTestimonyIndex = (currentTestimonyIndex - 1 + TESTIMONIALS.length) % TESTIMONIALS.length;
+        renderTestimony();
+      }
+
+      // Simple Lightbox system
+      function openLightbox(url, titleUr, descEn) {
+        const lightbox = document.getElementById('lightbox-modal');
+        const img = document.getElementById('lightbox-img');
+        const titleText = document.getElementById('lightbox-title-text');
+        const descText = document.getElementById('lightbox-desc-text');
+
+        img.src = url;
+        if (currentLanguage === 'ur') {
+          titleText.innerText = titleUr;
+          descText.style.display = 'none';
+        } else {
+          titleText.innerText = titleUr;
+          descText.innerText = descEn;
+          descText.style.display = 'block';
+        }
+
+        lightbox.classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        document.getElementById('lightbox-modal').classList.add('hidden');
+      }
+
+      // Feedback form handles
+      function handleFormSubmit(event) {
+        event.preventDefault();
+        
+        // Show Success feedback Overlay
+        const successModal = document.getElementById('success-modal');
+        const formName = document.getElementById('form-name').value;
+        const desc = document.getElementById('success-modal-desc');
+
+        if (currentLanguage === 'ur') {
+          desc.innerHTML = `محترم <strong>` + formName + `</strong> صاحبان! آپ کا فلاحی پیغام اور معلومات ہمیں باکامیاب طریقہ سے حاصل ہو گئی ہیں۔ ہمارا نمائندہ جلد ریسرچ فرمائے گا اور رابطہ کرے گا۔ اللہ آپ کے جان و مال میں برکت عطا فرمائے۔`;
+        } else {
+          desc.innerHTML = `Respected <strong>` + formName + `</strong>, your message has been received with thanks in our system. Our secretariat will connect with you shortly. May Allah bless you.`;
+        }
+
+        successModal.classList.remove('hidden');
+        
+        // Reset form
+        document.getElementById('contact-form').reset();
+      }
+
+      function closeSuccessModal() {
+        document.getElementById('success-modal').classList.add('hidden');
+      }
+
+      // Counter dynamics with simple incremental loops script on detection
+      function initCounters() {
+        const counters = document.querySelectorAll('[data-count]');
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const target = entry.target;
+              const limit = parseInt(target.getAttribute('data-count'), 10);
+              let currentVal = 0;
+              const speed = limit / 40; // timing increments
+
+              const counterLoop = setInterval(() => {
+                currentVal += Math.ceil(speed);
+                if (currentVal >= limit) {
+                  target.innerText = limit + "+";
+                  clearInterval(counterLoop);
+                } else {
+                  target.innerText = currentVal;
+                }
+              }, 30);
+
+              obs.unobserve(target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        counters.forEach(counter => {
+          observer.observe(counter);
+        });
+      }
+    </script>
   </body>
 </html>
-
