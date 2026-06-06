@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", "Cinzel", serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Amiri", "Noto Naskh Arabic", serif;
+
+  --color-islamic-green-950: #02231b;
+  --color-islamic-green-900: #033c2e;
+  --color-islamic-green-800: #064e3b;
+  --color-islamic-green-700: #047857;
+  --color-islamic-green-600: #059669;
+  --color-islamic-gold-600: #b45309;
+  --color-islamic-gold-500: #d97706;
+  --color-islamic-gold-400: #f59e0b;
+  --color-islamic-gold-300: #fbbf24;
+  --color-islamic-cream-50: #fefdf9;
+  --color-islamic-cream-100: #fdfaf2;
+  --color-islamic-cream-150: #fbf5e6;
+  --color-islamic-cream-200: #f9f0d8;
+  --color-islamic-cream-300: #f3e1b3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: var(--color-islamic-cream-50);
+    color: #1c2d27;
+  }
+}
+
+/* Custom Islamic Geometric Pattern background overlay */
+.islamic-pattern {
+  background-color: transparent;
+  background-image: 
+    radial-gradient(circle at 100% 150%, var(--color-islamic-green-900) 24%, var(--color-islamic-green-950) 25%, var(--color-islamic-green-950) 28%, var(--color-islamic-green-900) 29%, var(--color-islamic-green-900) 36%, var(--color-islamic-green-950) 36%, var(--color-islamic-green-950) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0% 150%, var(--color-islamic-green-900) 24%, var(--color-islamic-green-950) 25%, var(--color-islamic-green-950) 28%, var(--color-islamic-green-900) 29%, var(--color-islamic-green-900) 36%, var(--color-islamic-green-950) 36%, var(--color-islamic-green-950) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50% 100%, var(--color-islamic-green-900) 24%, var(--color-islamic-green-950) 25%, var(--color-islamic-green-950) 28%, var(--color-islamic-green-900) 29%, var(--color-islamic-green-900) 36%, var(--color-islamic-green-950) 36%, var(--color-islamic-green-950) 40%, transparent 40%, transparent);
+  background-size: 80px 40px;
+}
+
+.islamic-pattern-light {
+  background-image: 
+    radial-gradient(circle at 100% 150%, var(--color-islamic-cream-200) 24%, var(--color-islamic-cream-150) 25%, var(--color-islamic-cream-150) 28%, var(--color-islamic-cream-200) 29%, var(--color-islamic-cream-200) 36%, var(--color-islamic-cream-150) 36%, var(--color-islamic-cream-150) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0% 150%, var(--color-islamic-cream-200) 24%, var(--color-islamic-cream-150) 25%, var(--color-islamic-cream-150) 28%, var(--color-islamic-cream-200) 29%, var(--color-islamic-cream-200) 36%, var(--color-islamic-cream-150) 36%, var(--color-islamic-cream-150) 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50% 100%, var(--color-islamic-cream-200) 24%, var(--color-islamic-cream-150) 25%, var(--color-islamic-cream-150) 28%, var(--color-islamic-cream-200) 29%, var(--color-islamic-cream-200) 36%, var(--color-islamic-cream-150) 36%, var(--color-islamic-cream-150) 40%, transparent 40%, transparent);
+  background-size: 100px 50px;
+  background-attachment: fixed;
+}
+
+/* Elegant Arabic script line-height adjustments */
+.urdu-text {
+  font-family: var(--font-urdu);
+  line-height: 2.2 !important;
+}
+
+.urdu-heading {
+  font-family: var(--font-urdu);
+  line-height: 1.8 !important;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-panel-dark {
+  background: rgba(2, 35, 27, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-islamic-cream-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-islamic-green-800);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-islamic-green-700);
+}

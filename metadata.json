@@ -1,0 +1,6 @@
+{
+  "name": "Darul Uloom Raza-E-Gous-E-Azam",
+  "description": "Bilingual (English & Urdu) donation and educational portal for Darul Uloom Raza-E-Gous-E-Azam, Haveri, Karnataka, supporting Quranic educational campaigns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
